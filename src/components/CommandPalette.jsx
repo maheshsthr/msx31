@@ -4,13 +4,11 @@ import { ArrowRight, Command, Search } from "lucide-react"
 
 const commands = [
   { cmd: "about", label: "About", target: "#about" },
-  { cmd: "stack", label: "Backend Stack", target: "#stack" },
+  { cmd: "skills", label: "Technical Skills", target: "#stack" },
+  { cmd: "ai", label: "AI-Assisted Development", target: "#ai" },
   { cmd: "projects", label: "Projects", target: "#projects" },
-  { cmd: "architecture", label: "Architecture", target: "#architecture" },
-  { cmd: "api", label: "API Explorer", target: "#api" },
-  { cmd: "database", label: "Database", target: "#database" },
-  { cmd: "ai", label: "AI Agents", target: "#ai" },
-  { cmd: "hackathons", label: "Hackathons", target: "#hackathons" },
+  { cmd: "achievements", label: "Achievements", target: "#achievements" },
+  { cmd: "education", label: "Education", target: "#education" },
   { cmd: "github", label: "GitHub", target: "#github" },
   { cmd: "contact", label: "Contact", target: "#contact" },
 ]
@@ -101,7 +99,7 @@ export default function CommandPalette({ open, onClose }) {
               ))}
               {results.length === 0 && (
                 <p className="mono px-3 py-6 text-center text-xs text-muted">
-                  no_command_found — try 'projects' or 'api'
+                  no_command_found — try 'projects' or 'skills'
                 </p>
               )}
             </div>

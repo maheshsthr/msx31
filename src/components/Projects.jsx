@@ -9,8 +9,8 @@ export default function Projects() {
       <Container>
         <SectionHeading
           label="projects"
-          title="Backend-Focused Projects"
-          description="Technical case studies focused on architecture, APIs, databases and AI-assisted development. New projects are being added as they're built on GitHub."
+          title="Projects"
+          description="Projects built with AI assistance — spanning manufacturing management, AI-powered task analysis, campus applications and desktop productivity."
         />
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
@@ -18,7 +18,7 @@ export default function Projects() {
           ))}
         </div>
         <p className="mono mt-8 text-xs text-muted">
-          // More work in progress on{" "}
+          // More code on{" "}
           <a
             href={developer.github}
             target="_blank"

@@ -1,10 +1,8 @@
-# Mahesh Suthar — Backend Developer Portfolio
+# Mahesh Suthar — Software Developer Portfolio
 
-A premium, modern, highly interactive developer portfolio for a backend-focused developer who builds APIs, server-side applications, database-driven systems and AI-powered applications using AI agents.
+A clean, interactive developer portfolio synced to `resume-mahesh.pdf` as the single source of truth. Every factual claim about skills, projects, education, achievements and contact details comes from the resume.
 
 Built with **React + Vite + Tailwind CSS + Framer Motion + Lucide React**.
-
-The visual design follows `theme.md` (single source of truth for colors, typography, spacing, radius, components and design tokens).
 
 ## Stack
 
@@ -13,11 +11,25 @@ The visual design follows `theme.md` (single source of truth for colors, typogra
 - **Framer Motion** — subtle, purposeful animations with `prefers-reduced-motion` support
 - **Lucide React** — consistent technical icons
 
+## Resume as Source of Truth
+
+`resume-mahesh.pdf` is the authoritative source for all content. A copy is served at `public/resume-mahesh.pdf` and linked from the Hero and Contact sections.
+
+Content lives in:
+
+- `src/data/developer.js` — profile, summary, contact details, education, languages
+- `src/data/technologies.js` — technical skills grouped exactly as on the resume
+- `src/data/projects.js` — the four resume projects (MFGx31, Deadline Guardian AI, NexCAMPUS, x31Desk) and the featured MFGx31 case study
+- `src/data/hackathons.js` — the resume achievement (Finalist, Odoo Hackathon 2026)
+- `src/data/assistantKnowledge.js` — local fallback answers for the assistant
+
+When updating the resume, update these data files (and `public/resume-mahesh.pdf`) to keep the site in sync.
+
 ## AI Portfolio Assistant (Ask My Portfolio)
 
-The assistant answers from portfolio data only. It calls a Vercel serverless function at
+The assistant answers from resume facts only. It calls a Vercel serverless function at
 `api/assistant.js`, which uses **OpenRouter** (model configurable, default `openai/gpt-4o-mini`)
-with a strict, portfolio-scoped system prompt. The API key never reaches the browser.
+with a strict, resume-scoped system prompt. The API key never reaches the browser.
 
 **This project uses a Vercel Functions setup.** The static frontend still builds with Vite, but
 the assistant must run on Vercel (or `vercel dev` locally):
@@ -34,14 +46,13 @@ OPENROUTER_API_KEY=sk-or-v1-...
 OPENROUTER_MODEL=openai/gpt-4o-mini   # optional
 ```
 
-If the API key is missing or the request fails, the frontend automatically falls back to the
-built-in local mock knowledge base — the site keeps working either way.
+If the API key is missing or the request fails, the frontend falls back to the built-in local resume knowledge base — the site keeps working either way.
 
 ## Commands
 
 ```bash
 npm install      # install dependencies
-npm run dev      # start dev server (mock assistant only)
+npm run dev      # start dev server (local knowledge base only)
 vercel dev       # dev server + real AI assistant
 npm run build    # production build
 npm run preview  # preview production build
@@ -56,17 +67,13 @@ src/
 │   ├── Navbar
 │   ├── Hero
 │   ├── About
-│   ├── BackendStack
-│   ├── Architecture
+│   ├── BackendStack (Technical Skills)
 │   ├── AIWorkflow
-│   ├── PromptToProduction
 │   ├── Projects
 │   ├── ProjectCard
 │   ├── FeaturedProject
-│   ├── APIExplorer
-│   ├── DatabaseSection
-│   ├── Hackathons
-│   ├── Philosophy
+│   ├── Hackathons (Achievements)
+│   ├── Education
 │   ├── GitHubSection
 │   ├── PortfolioAssistant
 │   ├── CommandPalette
@@ -78,22 +85,14 @@ src/
 │   ├── technologies.js
 │   ├── projects.js
 │   ├── hackathons.js
-│   └── apiEndpoints.js
+│   └── assistantKnowledge.js
 ├── hooks/
 │   └── useActiveSection.js
 └── App.jsx
 ```
 
-## Placeholders
-
-Some details intentionally use placeholders rather than invented facts:
-
-- Email, LinkedIn, Resume: `[YOUR_EMAIL]`, `[YOUR_LINKEDIN_URL]`, `[YOUR_RESUME_URL]`
-- Project details: `[PROJECT_n_NAME]`, `[PROJECT_n_DESCRIPTION]`, etc. — replace in `src/data/projects.js`
-- GitHub username / profile are wired to real data in `src/data/developer.js`
-
 ## Notes
 
-- No fake achievements, companies, statistics or testimonials.
-- The GitHub section fetches real repo data from the public GitHub API and degrades gracefully.
-- The assistant uses OpenRouter through a serverless proxy — no API keys are exposed in the browser, and it falls back to a local mock when the API is unavailable.
+- No invented skills, projects, statistics, testimonials or achievements.
+- The GitHub section links to the public GitHub profile only (no live repo fetch).
+- The assistant uses OpenRouter through a serverless proxy — no API keys are exposed in the browser, and it falls back to a local resume knowledge base when the API is unavailable.

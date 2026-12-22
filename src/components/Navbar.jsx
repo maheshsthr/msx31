@@ -6,11 +6,11 @@ import { useActiveSection } from "../hooks/useActiveSection.js"
 const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "stack", label: "Stack" },
-  { id: "architecture", label: "Architecture" },
+  { id: "stack", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "ai", label: "AI" },
-  { id: "hackathons", label: "Hackathons" },
+  { id: "achievements", label: "Achievements" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ]
 
@@ -53,7 +53,7 @@ export default function Navbar({ onOpenPalette }) {
           <span className="truncate">
             Mahesh Suthar <span className="text-muted">/</span>
           </span>
-          <span className="hidden text-accent min-[420px]:inline">Backend Dev</span>
+          <span className="hidden text-accent min-[420px]:inline">Software Developer</span>
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

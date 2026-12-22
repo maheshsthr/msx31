@@ -1,58 +1,21 @@
-import { ArrowDown, Database, KeyRound, Layout, Lock, Plug, Rocket, Server, Table2 } from "lucide-react"
+import { ArrowDown, Database, ExternalLink, Layout, Plug, Server, ShieldCheck, Sparkles, Users } from "lucide-react"
+import { GithubIcon } from "./BrandIcons.jsx"
 import { Container, Reveal, RevealItem, SectionHeading } from "./Common.jsx"
 import { featuredProject } from "../data/projects.js"
 
 const flow = [
-  { label: "Frontend", icon: Layout, color: "text-ink-2" },
-  { label: "REST API", icon: Plug, color: "text-accent-2" },
-  { label: "Express", icon: Server, color: "text-ink" },
-  { label: "Authentication", icon: Lock, color: "text-accent" },
-  { label: "Business Logic", icon: Database, color: "text-ink-2" },
-  { label: "Prisma", icon: Table2, color: "text-accent" },
-  { label: "PostgreSQL", icon: Database, color: "text-emerald-300" },
+  { label: "React", icon: Layout, color: "text-ink-2" },
+  { label: "Express", icon: Server, color: "text-accent-2" },
+  { label: "Supabase", icon: Database, color: "text-emerald-300" },
+  { label: "PostgreSQL", icon: Plug, color: "text-accent" },
 ]
 
 const sections = [
-  {
-    key: "problem",
-    title: "Problem",
-    icon: Rocket,
-  },
-  {
-    key: "architecture",
-    title: "Architecture",
-    icon: Layout,
-  },
-  {
-    key: "apiDesign",
-    title: "API Design",
-    icon: Plug,
-  },
-  {
-    key: "databaseDesign",
-    title: "Database Design",
-    icon: Table2,
-  },
-  {
-    key: "authentication",
-    title: "Authentication",
-    icon: Lock,
-  },
-  {
-    key: "businessLogic",
-    title: "Business Logic",
-    icon: Database,
-  },
-  {
-    key: "aiIntegration",
-    title: "AI Integration",
-    icon: KeyRound,
-  },
-  {
-    key: "deployment",
-    title: "Deployment",
-    icon: Rocket,
-  },
+  { key: "overview", title: "Overview", icon: Layout },
+  { key: "tech", title: "Tech", icon: Server },
+  { key: "roles", title: "Roles & Management", icon: Users },
+  { key: "workflow", title: "Approval Workflow", icon: ShieldCheck },
+  { key: "aiAssistance", title: "AI Assistance", icon: Sparkles },
 ]
 
 export default function FeaturedProject() {
@@ -63,15 +26,15 @@ export default function FeaturedProject() {
       <Container>
         <SectionHeading
           label="featured"
-          title={`Featured Backend Project`}
-          description="A mini technical case study — how a full request travels from the frontend down to the database."
+          title="Featured Project"
+          description="A closer look at MFGx31 — a multi-organization web application for managing a manufacturer's departments and resources."
         />
 
         <div className="grid gap-8 lg:grid-cols-[340px_1fr]">
           <Reveal>
             <div className="rounded-2xl border border-white/10 bg-card/70 p-6 sm:sticky sm:top-24">
               <p className="mono mb-4 text-[10px] uppercase tracking-widest text-muted">
-                Request Flow
+                Project Stack
               </p>
               <div className="flex flex-col items-center">
                 {flow.map((node, i) => (
@@ -105,6 +68,24 @@ export default function FeaturedProject() {
           <Reveal delay={0.08}>
             <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-8">
               <p className="text-base leading-relaxed text-ink-2">{data.tagline}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={data.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-white/25"
+                >
+                  <GithubIcon size={16} className="text-accent" /> View Repo
+                </a>
+                <a
+                  href={data.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg bg-accent-2 px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                >
+                  <ExternalLink size={16} /> Live Demo
+                </a>
+              </div>
               <div className="mt-8 grid gap-4">
                 {sections.map((s) => (
                   <div

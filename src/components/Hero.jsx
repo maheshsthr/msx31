@@ -1,13 +1,13 @@
-import { ArrowDown, Database, GitBranch, Server, Sparkles, Workflow, Zap } from "lucide-react"
+import { ArrowDown, Database, GitBranch, Server, Sparkles, Zap } from "lucide-react"
 import { Container } from "./Common.jsx"
 import { developer } from "../data/developer.js"
 
 const pipeline = [
-  { label: "CLIENT", icon: ArrowDown, color: "text-ink-2" },
-  { label: "EXPRESS API", icon: Server, color: "text-accent-2" },
-  { label: "BUSINESS LOGIC", icon: Workflow, color: "text-ink" },
-  { label: "PRISMA", icon: Database, color: "text-accent" },
-  { label: "POSTGRESQL", icon: Database, color: "text-emerald-300" },
+  { label: "REACT", icon: ArrowDown, color: "text-ink-2" },
+  { label: "EXPRESS", icon: Server, color: "text-accent-2" },
+  { label: "SUPABASE · POSTGRESQL", icon: Database, color: "text-emerald-300" },
+  { label: "MONGODB ATLAS", icon: Database, color: "text-accent" },
+  { label: "GROQ · LLAMA 3.3", icon: Sparkles, color: "text-accent" },
   { label: "RESPONSE", icon: Zap, color: "text-ink-2" },
 ]
 
@@ -50,7 +50,7 @@ export default function Hero({ onExplore }) {
             style={{ animationDelay: "0s" }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            BACKEND_DEVELOPER — NODE.JS
+            SOFTWARE DEVELOPER — COMPUTER APPLICATIONS STUDENT
           </p>
 
           <h1
@@ -100,6 +100,14 @@ export default function Hero({ onExplore }) {
             >
               View GitHub
             </a>
+            <a
+              href={developer.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-white/10 bg-elevated px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-white/25 hover:text-ink"
+            >
+              Resume
+            </a>
           </div>
         </div>
 
@@ -108,9 +116,9 @@ export default function Hero({ onExplore }) {
             <div className="mono flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 text-xs text-ink-2 sm:px-6">
               <span className="truncate">
                 Mahesh Suthar <span className="text-muted">/</span>{" "}
-                <span className="text-accent">Backend Dev</span>
+                <span className="text-accent">Software Developer</span>
               </span>
-              <span className="shrink-0 text-emerald-400">— system up · port 3000</span>
+              <span className="shrink-0 text-emerald-400">— AI-assisted development</span>
             </div>
 
             <div className="px-5 py-8 sm:px-8">

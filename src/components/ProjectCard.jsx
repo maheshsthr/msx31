@@ -1,14 +1,12 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { BookOpen, ChevronDown, Database, ExternalLink, Network, ServerCog, Sparkles } from "lucide-react"
+import { ChevronDown, ExternalLink, Layers, ListChecks, TextQuote } from "lucide-react"
 import { GithubIcon } from "./BrandIcons.jsx"
 import { useInViewOnce } from "./Common.jsx"
 
 export default function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false)
   const [ref, inView] = useInViewOnce()
-  const showAi = Boolean(project.aiUsage)
-  const showLive = Boolean(project.live)
 
   return (
     <div
@@ -37,16 +35,14 @@ export default function ProjectCard({ project, index }) {
       </button>
 
       <div className="flex flex-wrap gap-2 px-6 pb-4">
-        {project.backendStack && (
-          <span className="mono inline-flex items-center gap-1 rounded border border-white/10 bg-elevated px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-2">
-            <ServerCog size={11} className="text-accent" /> {project.backendStack}
+        {project.tech.map((t) => (
+          <span
+            key={t}
+            className="mono inline-flex items-center gap-1 rounded border border-white/10 bg-elevated px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-2"
+          >
+            <Layers size={11} className="text-accent" /> {t}
           </span>
-        )}
-        {project.database && (
-          <span className="mono inline-flex items-center gap-1 rounded border border-white/10 bg-elevated px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-2">
-            <Database size={11} className="text-accent" /> {project.database}
-          </span>
-        )}
+        ))}
       </div>
 
       <AnimatePresence>
@@ -59,11 +55,11 @@ export default function ProjectCard({ project, index }) {
             className="overflow-hidden"
           >
             <div className="space-y-4 border-t border-white/10 px-6 py-5">
-              <DetailRow icon={BookOpen} label="Problem" value={project.problem} />
-              <DetailRow icon={Network} label="Solution" value={project.solution} />
-              <DetailRow icon={Database} label="Architecture" value={project.architecture} />
+              <DetailRow icon={TextQuote} label="Overview" value={project.overview} />
               <div className="space-y-1.5">
-                <p className="mono text-[11px] uppercase tracking-wider text-muted">Features</p>
+                <p className="mono flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted">
+                  <ListChecks size={13} className="text-accent" /> Highlights
+                </p>
                 {project.features.map((f, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-sm text-ink-2">
                     <span className="mono mt-0.5 text-accent">→</span>
@@ -71,20 +67,18 @@ export default function ProjectCard({ project, index }) {
                   </div>
                 ))}
               </div>
-              {showAi && <DetailRow icon={Sparkles} label="AI Usage" value={project.aiUsage} />}
               <div className="flex flex-wrap gap-3 pt-1">
-                {project.github &&
-                  project.github.startsWith("http") && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-white/25"
-                    >
-                      <GithubIcon size={15} /> GitHub
-                    </a>
-                  )}
-                {showLive && (
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-white/25"
+                  >
+                    <GithubIcon size={15} /> GitHub
+                  </a>
+                )}
+                {project.live && (
                   <a
                     href={project.live}
                     target="_blank"

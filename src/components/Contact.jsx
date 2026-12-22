@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react"
+import { FileText, Mail, MapPin, Phone } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "./BrandIcons.jsx"
 import { Container, Reveal } from "./Common.jsx"
 import { developer } from "../data/developer.js"
@@ -8,6 +8,8 @@ export default function Contact() {
     { icon: GithubIcon, label: "GitHub", href: developer.github },
     { icon: LinkedinIcon, label: "LinkedIn", href: developer.linkedin },
     { icon: Mail, label: "Email", href: `mailto:${developer.email}` },
+    { icon: Phone, label: "Phone", href: `tel:${developer.phone.replace(/\s/g, "")}` },
+    { icon: FileText, label: "Resume", href: developer.resume },
   ]
 
   return (
@@ -20,15 +22,27 @@ export default function Contact() {
                 <span className="h-px w-8 bg-accent" /> contact
               </p>
               <h2 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-                Let's Build the Backend.
+                Get in Touch.
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-ink-2">
-                Have an interesting idea, backend challenge or product you'd like to build? Let's
-                talk.
+                Reach out via email, phone or LinkedIn, or download the resume for full details.
               </p>
               <div className="mt-3 flex items-center gap-2 text-sm text-ink-2">
                 <MapPin size={15} className="text-muted" />
-                Ahmedabad, Gujarat, India
+                {developer.location}
+              </div>
+              <div className="mt-4 flex flex-col gap-1.5 text-sm text-ink-2">
+                <a href={`mailto:${developer.email}`} className="flex items-center gap-2 hover:text-ink">
+                  <Mail size={15} className="text-muted" />
+                  <span className="mono text-xs">{developer.email}</span>
+                </a>
+                <a
+                  href={`tel:${developer.phone.replace(/\s/g, "")}`}
+                  className="flex items-center gap-2 hover:text-ink"
+                >
+                  <Phone size={15} className="text-muted" />
+                  <span className="mono text-xs">{developer.phone}</span>
+                </a>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -48,23 +62,16 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="mono grid gap-2.5">
-                <p className="flex items-center gap-2 text-xs text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  open_to_hackathons · internships · freelance
-                </p>
-                <div className="rounded-xl border border-white/10 bg-bg p-6">
-                  <pre className="text-xs leading-relaxed text-ink-2">
-{`POST /api/contact
-{
-  "who": "you",
-  "what": "a backend + AI idea",
-  "why": "let's build it"
-}
-
-→ 202 Connected`}
-                  </pre>
-                </div>
+              <div className="mono grid gap-2.5 rounded-xl border border-white/10 bg-bg p-6 text-xs leading-relaxed text-ink-2">
+                <p className="text-muted">// profile</p>
+                <p>name: "{developer.name}"</p>
+                <p>role: "{developer.role}"</p>
+                <p>location: "{developer.location}"</p>
+                <p>languages: {developer.languages.join(", ")}</p>
+                <p className="pt-2 text-muted">// find me</p>
+                <p>github: {developer.github}</p>
+                <p>linkedin: {developer.linkedin}</p>
+                <p>email: {developer.email}</p>
               </div>
             </Reveal>
           </div>

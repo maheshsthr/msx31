@@ -6,9 +6,9 @@ export default function BackendStack() {
     <section id="stack" className="border-t border-white/5 py-20 sm:py-24">
       <Container>
         <SectionHeading
-          label="stack"
-          title="Backend Stack"
-          description="The technologies I use to build APIs, server-side applications and AI-assisted workflows."
+          label="skills"
+          title="Technical Skills"
+          description="Programming languages, web and database technologies, tools, operating systems and productivity software from the resume."
         />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {stackGroups.map((group, gi) => (
@@ -24,11 +24,13 @@ export default function BackendStack() {
                       className="flex items-center justify-between gap-3 text-sm"
                     >
                       <span className="text-ink">{item.name}</span>
-                      <span
-                        className={`mono rounded border px-2 py-0.5 text-[10px] uppercase tracking-wider ${tagStyles[item.tag]}`}
-                      >
-                        {item.tag}
-                      </span>
+                      {item.tag && (
+                        <span
+                          className={`mono rounded border px-2 py-0.5 text-[10px] uppercase tracking-wider ${tagStyles[item.tag]}`}
+                        >
+                          {item.tag}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -38,7 +40,7 @@ export default function BackendStack() {
         </div>
         <Reveal delay={0.15}>
           <p className="mono mt-6 text-xs text-muted">
-            // Labels reflect current experience — no fake percentage bars.
+            // Skills and proficiency notes taken directly from the resume.
           </p>
         </Reveal>
       </Container>

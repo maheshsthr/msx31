@@ -5,17 +5,17 @@ import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { findAnswer } from "../data/assistantKnowledge.js"
 
 const suggestions = [
-  "What backend technologies does Mahesh use?",
-  "What is his database stack?",
-  "How does he use AI agents?",
+  "What technical skills does Mahesh have?",
   "What projects has he built?",
+  "What is his education?",
+  "How does he use AI assistance?",
 ]
 
 export default function PortfolioAssistant() {
   const [messages, setMessages] = useState([
     {
       role: "bot",
-      text: "Hi — I'm the portfolio assistant. Ask me about Mahesh's stack, database, projects, or how he uses AI agents.",
+      text: "Hi — I'm the portfolio assistant. Ask me about Mahesh's skills, projects, education, achievements or contact details — all from his resume.",
     },
   ])
   const [input, setInput] = useState("")
@@ -71,7 +71,7 @@ export default function PortfolioAssistant() {
         <SectionHeading
           label="portfolio-assistant"
           title="Ask My Portfolio"
-          description="A real AI assistant (OpenRouter) that answers only from portfolio data — routed through a serverless proxy so no API key ever reaches the browser. Falls back to a local mock if the API is unavailable."
+          description="An AI assistant (OpenRouter) that answers only from resume facts — routed through a serverless proxy so no API key ever reaches the browser. Falls back to a local knowledge base if the API is unavailable."
         />
 
         <Reveal>
@@ -188,7 +188,7 @@ export default function PortfolioAssistant() {
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Mahesh's backend stack…"
+                  placeholder="Ask about Mahesh's resume…"
                   aria-label="Ask the portfolio assistant"
                   className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
                 />
