@@ -1,7 +1,7 @@
 export const stackGroups = [
   {
     id: "languages",
-    label: "Programming Languages",
+    label: "Programming languages",
     items: [
       { name: "Python", tag: "Working knowledge" },
       { name: "JavaScript", tag: "Working knowledge" },
@@ -12,7 +12,7 @@ export const stackGroups = [
   },
   {
     id: "web-database",
-    label: "Web and Database",
+    label: "Web and database",
     items: [
       { name: "HTML", tag: "Working knowledge" },
       { name: "CSS", tag: "Working knowledge" },
@@ -31,7 +31,7 @@ export const stackGroups = [
   },
   {
     id: "os",
-    label: "Operating Systems",
+    label: "Operating systems",
     items: [{ name: "Linux" }, { name: "Windows" }],
   },
   {
@@ -46,6 +46,6 @@ export const stackGroups = [
 ]
 
 export const tagStyles = {
-  "Working knowledge": "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-  "College-level": "border-amber-400/30 bg-amber-400/10 text-amber-300",
+  "Working knowledge": "text-positive",
+  "College-level": "text-muted",
 }

@@ -1,103 +1,75 @@
-import { ArrowDown, Database, ExternalLink, Layout, Plug, Server, ShieldCheck, Sparkles, Users } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { GithubIcon } from "./BrandIcons.jsx"
-import { Container, Reveal, RevealItem, SectionHeading } from "./Common.jsx"
+import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { featuredProject } from "../data/projects.js"
 
-const flow = [
-  { label: "React", icon: Layout, color: "text-ink-2" },
-  { label: "Express", icon: Server, color: "text-accent-2" },
-  { label: "Supabase", icon: Database, color: "text-emerald-300" },
-  { label: "PostgreSQL", icon: Plug, color: "text-accent" },
-]
-
-const sections = [
-  { key: "overview", title: "Overview", icon: Layout },
-  { key: "tech", title: "Tech", icon: Server },
-  { key: "roles", title: "Roles & Management", icon: Users },
-  { key: "workflow", title: "Approval Workflow", icon: ShieldCheck },
-  { key: "aiAssistance", title: "AI Assistance", icon: Sparkles },
-]
+const layerKeys = ["overview", "roles", "workflow", "aiAssistance"]
 
 export default function FeaturedProject() {
   const data = featuredProject
 
   return (
-    <section id="featured" className="py-20 sm:py-24">
+    <section id="featured" className="border-t border-line py-20 sm:py-24">
       <Container>
-        <SectionHeading
-          label="featured"
-          title="Featured Project"
-          description="A closer look at MFGx31 — a multi-organization web application for managing a manufacturer's departments and resources."
-        />
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-24">
+              <SectionHeading
+                index="05"
+                label="Case study"
+                title="MFGx31"
+                description={data.tagline}
+              />
 
-        <div className="grid gap-8 lg:grid-cols-[340px_1fr]">
-          <Reveal>
-            <div className="rounded-2xl border border-white/10 bg-card/70 p-6 sm:sticky sm:top-24">
-              <p className="mono mb-4 text-[10px] uppercase tracking-widest text-muted">
-                Project Stack
-              </p>
-              <div className="flex flex-col items-center">
-                {flow.map((node, i) => (
-                  <div key={node.label} className="flex flex-col items-center">
-                    <RevealItem
-                      variant="scale"
-                      delay={i * 0.06}
-                      className="flex w-full min-w-[200px] items-center justify-center gap-2 rounded-lg border border-white/10 bg-elevated px-4 py-2.5"
-                    >
-                      <node.icon size={13} className={node.color} />
-                      <span className={`mono text-[11px] tracking-wider ${node.color}`}>{node.label}</span>
-                    </RevealItem>
-                    {i < flow.length - 1 && <ArrowDown size={11} className="my-1 text-white/25" />}
-                  </div>
-                ))}
-              </div>
-
-              <div className="mono mt-6 space-y-2 border-t border-white/10 pt-4 text-[11px] text-ink-2">
-                <p>{data.name}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {data.stack.map((t) => (
-                    <span key={t} className="rounded border border-white/10 bg-elevated px-2 py-0.5 text-[10px] text-muted">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-8">
-              <p className="text-base leading-relaxed text-ink-2">{data.tagline}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={data.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-white/25"
-                >
-                  <GithubIcon size={16} className="text-accent" /> View Repo
-                </a>
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={data.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-lg bg-accent-2 px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
                 >
-                  <ExternalLink size={16} /> Live Demo
+                  <span>Live demo</span>
+                  <ArrowUpRight size={15} strokeWidth={1.5} />
+                </a>
+                <a
+                  href={data.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="surface-highlight inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-line bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-line-strong active:scale-[0.98]"
+                >
+                  <GithubIcon size={15} />
+                  <span>Repository</span>
                 </a>
               </div>
-              <div className="mt-8 grid gap-4">
-                {sections.map((s) => (
-                  <div
-                    key={s.key}
-                    className="rounded-xl border border-white/10 bg-elevated p-5 transition-colors hover:border-white/20"
+            </div>
+          </div>
+
+          <Reveal delay={0.06} className="lg:col-span-8">
+            <div className="surface-highlight rounded-[16px] border border-line bg-card p-6 sm:p-8">
+              <p className="text-xs text-muted">Architecture</p>
+              <ol className="mt-4 divide-y divide-line border-y border-line">
+                {data.architectureFlow.map((node, i) => (
+                  <li
+                    key={node.label}
+                    className="grid gap-1 py-4 sm:grid-cols-[36px_190px_1fr] sm:items-baseline sm:gap-4"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <s.icon size={16} className="text-accent" />
-                      <h4 className="mono text-sm font-semibold text-ink">{s.title}</h4>
-                    </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-2">
-                      {data.sections[s.key].body}
+                    <span className="mono tabular text-xs text-accent-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-sm font-medium text-ink">{node.label}</span>
+                    <span className="text-sm text-ink-2">{node.detail}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                {layerKeys.map((key) => (
+                  <div key={key}>
+                    <h3 className="text-sm font-medium text-ink">
+                      {data.sections[key].title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-2">
+                      {data.sections[key].body}
                     </p>
                   </div>
                 ))}

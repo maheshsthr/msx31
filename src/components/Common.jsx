@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState } from "react"
 
-export function SectionHeading({ label, title, description, id }) {
+export function SectionHeading({ index, label, title, description, id }) {
   return (
-    <div className="mb-10 max-w-3xl">
-      {label && (
-        <p className="mono mb-3 flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-accent">
-          <span className="h-px w-8 bg-accent" />
-          {label}
-        </p>
+    <div className="mb-10 max-w-2xl">
+      {(index || label) && (
+        <div className="mb-3 flex items-center gap-3 text-xs text-muted">
+          {index && <span className="mono tabular text-accent-ink">{index}</span>}
+          {index && label && <span className="h-px w-4 bg-line-strong" aria-hidden="true" />}
+          {label && <span>{label}</span>}
+        </div>
       )}
       <h2
         id={id}
-        className="text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+        className="text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl"
       >
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-ink-2 sm:text-lg">
+        <p className="mt-3 text-base leading-relaxed text-ink-2">
           {description}
         </p>
       )}
@@ -50,16 +51,13 @@ export function useInViewOnce() {
           }
         }
       },
-      { rootMargin: "0px 0px 400px 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px 240px 0px", threshold: 0.01 }
     )
     io.observe(el)
 
-    // iOS Safari can fail to fire the IntersectionObserver callback for elements
-    // that are already inside the viewport when the page loads, leaving content
-    // invisible until the user scrolls. Fall back to a direct geometry check.
     const check = () => {
       const rect = el.getBoundingClientRect()
-      if (rect.top < window.innerHeight + 400 && rect.bottom > -400) {
+      if (rect.top < window.innerHeight + 240 && rect.bottom > -240) {
         setInView(true)
         io.disconnect()
         window.removeEventListener("scroll", check)
@@ -67,7 +65,7 @@ export function useInViewOnce() {
       }
     }
     const raf = requestAnimationFrame(check)
-    const timer = setTimeout(check, 300)
+    const timer = setTimeout(check, 250)
     window.addEventListener("scroll", check, { passive: true })
     window.addEventListener("resize", check)
     return () => {
@@ -87,32 +85,18 @@ export function Reveal({ children, delay = 0, className = "" }) {
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}s` }}
-      className={`reveal-wrap reveal-up ${inView ? "reveal-in" : "reveal-ready"} ${className ?? ""}`}
+      style={{ "--reveal-delay": `${delay}s` }}
+      className={`reveal-wrap ${inView ? "reveal-in" : "reveal-ready"} ${className}`}
     >
       {children}
     </div>
   )
 }
 
-export function RevealItem({ children, className = "", delay = 0, tag = "div", variant = "up-sm" }) {
-  const [ref, inView] = useInViewOnce()
-  const Tag = tag
-  return (
-    <Tag
-      ref={ref}
-      style={{ transitionDelay: `${delay}s` }}
-      className={`reveal-wrap reveal-${variant} ${inView ? "reveal-in" : "reveal-ready"} ${className ?? ""}`}
-    >
-      {children}
-    </Tag>
-  )
-}
-
-export function MonoBadge({ children, className = "" }) {
+export function Tag({ children, className = "" }) {
   return (
     <span
-      className={`mono inline-flex items-center gap-2 rounded-md border border-white/10 bg-elevated px-2.5 py-1 text-[11px] uppercase tracking-wider text-ink-2 ${className}`}
+      className={`mono inline-flex items-center rounded-[6px] border border-line bg-elevated px-2.5 py-1 text-xs text-ink-2 ${className}`}
     >
       {children}
     </span>
@@ -120,5 +104,9 @@ export function MonoBadge({ children, className = "" }) {
 }
 
 export function Container({ children, className = "" }) {
-  return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>
+  return (
+    <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>
+      {children}
+    </div>
+  )
 }

@@ -1,27 +1,27 @@
-import { Code2, Database, Puzzle, Sparkles } from "lucide-react"
-import { Container, MonoBadge, Reveal, SectionHeading } from "./Common.jsx"
+import { Code2, Database, Layers, Wrench } from "lucide-react"
+import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { developer } from "../data/developer.js"
 
 const points = [
   {
     icon: Code2,
-    title: "Programming Languages",
-    body: "Working knowledge of HTML, CSS, JavaScript, Python, PHP and SQL, plus college-level programming experience in C and Java.",
+    title: "Programming languages",
+    body: "Working knowledge of Python, JavaScript, and PHP, plus college-level experience in C and Java.",
   },
   {
     icon: Database,
-    title: "Web & Database",
-    body: "HTML, CSS and SQL — listed with working knowledge alongside the project tech stacks.",
+    title: "Web and database",
+    body: "HTML, CSS, and SQL used across full-stack coursework and shipped web projects.",
   },
   {
-    icon: Sparkles,
-    title: "AI-Assisted Development",
-    body: "Built multiple software projects using AI-assisted development tools, reviewing and testing AI-generated code.",
+    icon: Wrench,
+    title: "AI-assisted workflow",
+    body: "Builds with AI coding tools and reviews, edits, and tests generated code before shipping.",
   },
   {
-    icon: Puzzle,
-    title: "Interests",
-    body: "Software development, web technologies, backend systems, AI integration and automation.",
+    icon: Layers,
+    title: "Focus areas",
+    body: "Software development, web technologies, backend systems, AI integration, and automation.",
   },
 ]
 
@@ -29,44 +29,57 @@ export default function About() {
   return (
     <section id="about" className="py-20 sm:py-24">
       <Container>
-        <SectionHeading
-          label="about"
-          title="Software Developer"
-          description="Computer Applications student building web, backend, AI and desktop projects with AI-assisted development tools."
-        />
-        <div className="grid gap-6 lg:grid-cols-5">
-          <Reveal className="lg:col-span-3">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-card p-7 sm:p-8">
-              <div>
-                <p className="text-base leading-relaxed text-ink-2 sm:text-lg">
-                  {developer.summary}
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                <MonoBadge>JavaScript</MonoBadge>
-                <MonoBadge>Python</MonoBadge>
-                <MonoBadge>PHP</MonoBadge>
-                <MonoBadge>HTML</MonoBadge>
-                <MonoBadge>CSS</MonoBadge>
-                <MonoBadge>SQL</MonoBadge>
-              </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              index="01"
+              label="About"
+              title="Background"
+            />
+            <Reveal>
+              <p className="text-base leading-relaxed text-ink-2">
+                {developer.summary}
+              </p>
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 text-sm">
+                <div>
+                  <dt className="text-xs text-muted">Location</dt>
+                  <dd className="mt-1 text-ink">Ahmedabad, India</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Degree</dt>
+                  <dd className="mt-1 text-ink">B.Sc. Computer Applications</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Graduation</dt>
+                  <dd className="mono tabular mt-1 text-ink">Expected 2027</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Languages</dt>
+                  <dd className="mt-1 text-ink">{developer.languages.join(", ")}</dd>
+                </div>
+              </dl>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.06} className="lg:col-span-7 lg:mt-7">
+            <div className="divide-y divide-line border-y border-line">
+              {points.map((p) => (
+                <div
+                  key={p.title}
+                  className="grid gap-2 py-5 sm:grid-cols-[20px_180px_1fr] sm:items-start sm:gap-4"
+                >
+                  <p.icon
+                    size={16}
+                    strokeWidth={1.5}
+                    className="mt-0.5 hidden text-muted sm:block"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-sm font-medium text-ink">{p.title}</h3>
+                  <p className="text-sm leading-relaxed text-ink-2">{p.body}</p>
+                </div>
+              ))}
             </div>
           </Reveal>
-          <div className="grid gap-4 lg:col-span-2">
-            {points.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
-                <div className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-5 transition-colors hover:border-white/20">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                    <p.icon size={18} />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-ink">{p.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-2">{p.body}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </Container>
     </section>

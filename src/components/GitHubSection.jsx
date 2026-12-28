@@ -1,36 +1,39 @@
+import { ArrowUpRight } from "lucide-react"
 import { GithubIcon } from "./BrandIcons.jsx"
-import { Container, MonoBadge, Reveal, SectionHeading } from "./Common.jsx"
+import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { developer } from "../data/developer.js"
 
 export default function GitHubSection() {
   return (
-    <section id="github" className="border-t border-white/5 py-20 sm:py-24">
+    <section id="github" className="border-t border-line py-16 sm:py-20">
       <Container>
-        <SectionHeading
-          label="github"
-          title="Code in Public"
-          description="Project repositories and code published on GitHub."
-        />
-
-        <Reveal>
-          <a
-            href={developer.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-card p-6 transition-colors hover:border-white/25"
-          >
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                <GithubIcon size={22} />
-              </span>
-              <div>
-                <p className="text-lg font-bold text-ink">{developer.name}</p>
-                <p className="mono text-sm text-ink-2">@{developer.githubUsername}</p>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <SectionHeading index="08" label="Source" title="GitHub" />
+          </div>
+          <Reveal className="lg:col-span-8 lg:mt-7">
+            <a
+              href={developer.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 border-y border-line py-6 transition-colors duration-150 hover:border-line-strong"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-line bg-card text-ink-2 transition-colors duration-150 group-hover:text-ink">
+                  <GithubIcon size={18} />
+                </span>
+                <div>
+                  <p className="text-base font-medium text-ink">{developer.name}</p>
+                  <p className="mono text-xs text-muted">github.com/{developer.githubUsername}</p>
+                </div>
               </div>
-            </div>
-            <MonoBadge className="hidden sm:inline-flex">view_profile →</MonoBadge>
-          </a>
-        </Reveal>
+              <span className="inline-flex items-center gap-1.5 text-sm text-ink-2 transition-colors duration-150 group-hover:text-ink">
+                <span>View profile</span>
+                <ArrowUpRight size={15} strokeWidth={1.5} />
+              </span>
+            </a>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )

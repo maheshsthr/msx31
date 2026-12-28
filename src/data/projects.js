@@ -75,15 +75,15 @@ export const featuredProject = {
       body: "React, Express, Supabase (PostgreSQL).",
     },
     roles: {
-      title: "Roles & Management",
+      title: "Roles and management",
       body: "Includes admin and department-head roles, along with employee, machinery and resource management.",
     },
     workflow: {
-      title: "Approval Workflow",
+      title: "Approval workflow",
       body: "Includes an approval workflow for transfer requests between departments.",
     },
     aiAssistance: {
-      title: "AI Assistance",
+      title: "AI assistance",
       body: "Reviewed and tested AI-generated code.",
     },
   },

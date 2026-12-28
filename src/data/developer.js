@@ -1,7 +1,7 @@
 export const developer = {
   name: "Mahesh Suthar",
   role: "Software Developer",
-  roleLine: "Software Developer · Web Technologies · Backend Systems · AI Integration",
+  roleLine: "Web, backend systems, and AI-assisted applications",
   location: "Ahmedabad, Gujarat, India",
   phone: "+91 9820413940",
   email: "msx31.mahesh@gmail.com",
@@ -10,13 +10,11 @@ export const developer = {
   githubUsername: "maheshsthr",
   portfolio: "https://msx31.vercel.app",
   resume: "/resume-mahesh.pdf",
-  heroHeading: "Building Software With AI-Assisted Development.",
+  heroHeading: "Software built for real workflows",
   heroDescription:
-    "Computer Applications student with working knowledge of HTML, CSS, JavaScript, Python, PHP and SQL. Interested in software development, web technologies, backend systems, AI integration and automation.",
-  heroAI:
-    "Built multiple software projects using AI-assisted development tools, spanning manufacturing management, AI-powered task analysis, campus applications and desktop productivity.",
+    "Mahesh Suthar is a Computer Applications student in Ahmedabad building full-stack web apps, AI-assisted tools, and desktop utilities with React, Express, SQL, and Python.",
   summary:
-    "Computer Applications student with working knowledge of HTML, CSS, JavaScript, Python, PHP and SQL, plus college-level programming experience in C and Java. Has built multiple software projects using AI-assisted development tools, spanning manufacturing management, AI-powered task analysis, campus applications and desktop productivity. Interested in software development, web technologies, backend systems, AI integration and automation.",
+    "Computer Applications student with working knowledge of HTML, CSS, JavaScript, Python, PHP and SQL, plus college-level programming experience in C and Java. Built multiple software projects using AI-assisted development tools across manufacturing management, task analysis, campus platforms and desktop productivity, reviewing and testing the code before shipping.",
   education: [
     {
       degree: "Bachelor of Science (Computer Applications)",

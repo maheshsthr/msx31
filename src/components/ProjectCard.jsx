@@ -1,110 +1,85 @@
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { ChevronDown, ExternalLink, Layers, ListChecks, TextQuote } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { GithubIcon } from "./BrandIcons.jsx"
-import { useInViewOnce } from "./Common.jsx"
 
-export default function ProjectCard({ project, index }) {
-  const [open, setOpen] = useState(false)
-  const [ref, inView] = useInViewOnce()
+export default function ProjectCard({ project, index, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen)
+  const num = String(index + 1).padStart(2, "0")
 
   return (
-    <div
-      ref={ref}
-      style={{ "--reveal-delay": `${(index % 2) * 0.08}s` }}
-      className={`reveal-wrap reveal-card ${inView ? "reveal-in" : "reveal-ready"} rounded-2xl border border-white/10 bg-card transition-colors hover:border-white/20`}
-    >
+    <article className="transition-colors duration-150 hover:bg-card/50">
       <button
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-start justify-between gap-4 p-6 text-left"
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="grid w-full items-start gap-3 py-6 text-left sm:grid-cols-[44px_1fr_auto] sm:gap-6 sm:px-2"
         aria-expanded={open}
       >
+        <span className="mono tabular pt-0.5 text-xs text-muted">{num}</span>
+
         <div className="min-w-0">
-          <p className="mono text-[10px] uppercase tracking-widest text-muted">
-            Project {index + 1}
-          </p>
-          <h3 className="mt-1.5 break-words font-bold tracking-tight text-ink">{project.name}</h3>
-          <p className="mt-2 break-words text-sm leading-relaxed text-ink-2">
-            {project.tagline}
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="text-lg font-medium tracking-[-0.01em] text-ink">
+              {project.name}
+            </h3>
+            <span className="text-sm text-ink-2">{project.tagline}</span>
+          </div>
+          <p className="mono mt-2 text-xs text-muted">
+            {project.tech.join(" · ")}
           </p>
         </div>
-        <ChevronDown
-          size={18}
-          className={`mt-1 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
-        />
+
+        <div className="flex items-center gap-2 pt-0.5 text-xs text-muted">
+          <span className="hidden sm:inline">{open ? "Hide" : "Details"}</span>
+          <ChevronDown
+            size={16}
+            strokeWidth={1.5}
+            className={`transition-transform duration-200 ${open ? "rotate-180 text-ink" : ""}`}
+          />
+        </div>
       </button>
 
-      <div className="flex flex-wrap gap-2 px-6 pb-4">
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="mono inline-flex items-center gap-1 rounded border border-white/10 bg-elevated px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-2"
-          >
-            <Layers size={11} className="text-accent" /> {t}
-          </span>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <div className="space-y-4 border-t border-white/10 px-6 py-5">
-              <DetailRow icon={TextQuote} label="Overview" value={project.overview} />
-              <div className="space-y-1.5">
-                <p className="mono flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted">
-                  <ListChecks size={13} className="text-accent" /> Highlights
-                </p>
+      <div className="accordion-panel" data-open={open}>
+        <div className="accordion-inner">
+          <div className="grid gap-6 pb-7 sm:grid-cols-[44px_1fr] sm:gap-6 sm:px-2">
+            <div className="hidden sm:block" aria-hidden="true" />
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm leading-relaxed text-ink-2">{project.overview}</p>
+              <ul className="space-y-2 text-sm leading-relaxed text-ink-2">
                 {project.features.map((f, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-sm text-ink-2">
-                    <span className="mono mt-0.5 text-accent">→</span>
-                    <span className="break-words">{f}</span>
-                  </div>
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mono mt-1 text-xs text-muted">—</span>
+                    <span>{f}</span>
+                  </li>
                 ))}
-              </div>
-              <div className="flex flex-wrap gap-3 pt-1">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-white/25"
-                  >
-                    <GithubIcon size={15} /> GitHub
-                  </a>
-                )}
+              </ul>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-elevated px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-white/25"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
                   >
-                    <ExternalLink size={15} /> Live Demo
+                    <span>Live demo</span>
+                    <ArrowUpRight size={14} strokeWidth={1.5} />
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="surface-highlight inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-line bg-elevated px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-line-strong active:scale-[0.98]"
+                  >
+                    <GithubIcon size={14} />
+                    <span>Source</span>
                   </a>
                 )}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-function DetailRow({ icon: Icon, label, value }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <Icon size={15} className="mt-0.5 shrink-0 text-accent" />
-      <p className="text-sm leading-relaxed text-ink-2">
-        <span className="mono mr-2 text-[11px] uppercase tracking-wider text-muted">{label}:</span>
-        <span className="break-words">{value}</span>
-      </p>
-    </div>
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }

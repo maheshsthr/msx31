@@ -1,42 +1,37 @@
-import { GraduationCap, Languages } from "lucide-react"
-import { Container, MonoBadge, Reveal, SectionHeading } from "./Common.jsx"
+import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { developer } from "../data/developer.js"
 
 export default function Education() {
   return (
-    <section id="education" className="border-t border-white/5 py-20 sm:py-24">
+    <section id="education" className="border-t border-line py-16 sm:py-20">
       <Container>
-        <SectionHeading
-          label="education"
-          title="Education & Languages"
-          description="Academic background and languages listed on the resume."
-        />
-
-        <div className="grid gap-6">
-          {developer.education.map((item, i) => (
-            <Reveal key={item.degree} delay={i * 0.07}>
-              <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-card p-6 sm:p-7">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                  <GraduationCap size={18} />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{item.degree}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-2">{item.institution}</p>
-                <p className="mono mt-auto pt-4 text-[11px] text-muted">{item.period}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={0.1}>
-          <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-card p-6">
-            <span className="mono flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
-              <Languages size={15} className="text-accent" /> Languages
-            </span>
-            {developer.languages.map((language) => (
-              <MonoBadge key={language}>{language}</MonoBadge>
-            ))}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <SectionHeading index="07" label="Education" title="Education" />
           </div>
-        </Reveal>
+          <Reveal className="lg:col-span-8 lg:mt-7">
+            <div className="divide-y divide-line border-y border-line">
+              {developer.education.map((item) => (
+                <div
+                  key={item.degree}
+                  className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                >
+                  <div>
+                    <h3 className="text-base font-medium text-ink">{item.degree}</h3>
+                    <p className="mt-1 text-sm text-ink-2">{item.institution}</p>
+                  </div>
+                  <span className="mono tabular shrink-0 text-xs text-muted">
+                    {item.period}
+                  </span>
+                </div>
+              ))}
+              <div className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span className="text-sm text-ink-2">Spoken languages</span>
+                <span className="text-sm text-ink">{developer.languages.join(", ")}</span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )

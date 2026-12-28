@@ -1,21 +1,27 @@
 import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { Bot, MessageSquare, Send, Sparkles, User } from "lucide-react"
+import { Send } from "lucide-react"
 import { Container, Reveal, SectionHeading } from "./Common.jsx"
 import { findAnswer } from "../data/assistantKnowledge.js"
 
 const suggestions = [
-  "What technical skills does Mahesh have?",
-  "What projects has he built?",
-  "What is his education?",
-  "How does he use AI assistance?",
+  "Technical skills",
+  "Projects built",
+  "Education",
+  "AI-assisted workflow",
 ]
+
+const suggestionPrompts = {
+  "Technical skills": "What technical skills does Mahesh have?",
+  "Projects built": "What projects has he built?",
+  Education: "What is his education?",
+  "AI-assisted workflow": "How does he use AI assistance?",
+}
 
 export default function PortfolioAssistant() {
   const [messages, setMessages] = useState([
     {
       role: "bot",
-      text: "Hi — I'm the portfolio assistant. Ask me about Mahesh's skills, projects, education, achievements or contact details — all from his resume.",
+      text: "Ask about Mahesh's skills, projects, education, achievements, or contact details.",
     },
   ])
   const [input, setInput] = useState("")
@@ -66,143 +72,102 @@ export default function PortfolioAssistant() {
   }
 
   return (
-    <section id="assistant" className="border-t border-white/5 py-20 sm:py-24">
+    <section id="assistant" className="border-t border-line bg-bg-2 py-20 sm:py-24">
       <Container>
-        <SectionHeading
-          label="portfolio-assistant"
-          title="Ask My Portfolio"
-          description="An AI assistant (OpenRouter) that answers only from resume facts — routed through a serverless proxy so no API key ever reaches the browser. Falls back to a local knowledge base if the API is unavailable."
-        />
-
-        <Reveal>
-          <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
-            <div className="flex items-center gap-2 border-b border-white/10 bg-elevated px-5 py-3">
-              <Sparkles size={15} className="text-accent" />
-              <span className="mono text-xs text-ink-2">portfolio-assistant</span>
-              <span className="mono ml-auto shrink-0 rounded border px-2 py-0.5 text-[10px]">
-                {live ? (
-                  <span className="flex items-center gap-1.5 text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> openrouter · live
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-1.5 text-ink-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-muted" /> local knowledge base
-                  </span>
-                )}
-              </span>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              index="09"
+              label="Assistant"
+              title="Ask the portfolio"
+              description="Answers strictly from resume facts via a serverless OpenRouter proxy, with a local knowledge base fallback when offline."
+            />
+            <div className="flex flex-wrap gap-2">
+              {suggestions.map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => ask(suggestionPrompts[label])}
+                  className="rounded-[8px] border border-line bg-card px-3 py-1.5 text-xs text-ink-2 transition-colors duration-150 hover:border-line-strong hover:text-ink"
+                >
+                  {label}
+                </button>
+              ))}
             </div>
+          </div>
 
-            {apiDown && (
-              <div className="border-t border-amber-400/20 bg-amber-400/5 px-5 py-3">
-                <p className="mono text-[11px] leading-relaxed text-amber-200/80">
-                  Live AI unreachable — showing answers from the local knowledge base. To enable
-                  real answers, make sure OPENROUTER_API_KEY is set on the server and the site is
-                  served with the Vercel function (api/assistant.js). Use `vercel dev` locally.
-                </p>
-              </div>
-            )}
-
-            <div ref={boxRef} className="flex h-80 flex-col gap-3 overflow-y-auto p-5">
-              <AnimatePresence initial={false}>
-                {messages.map((m, i) => (
-                  <motion.div
-                    key={`${m.role}-${i}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className={`flex items-start gap-2.5 ${
-                      m.role === "user" ? "justify-end" : "justify-start"
+          <Reveal delay={0.06} className="lg:col-span-8">
+            <div className="surface-highlight overflow-hidden rounded-[16px] border border-line bg-card">
+              <div className="flex items-center justify-between gap-3 border-b border-line bg-bg-deep px-5 py-3">
+                <span className="text-xs font-medium text-ink">Portfolio assistant</span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      live ? "bg-positive" : "bg-muted"
                     }`}
+                    aria-hidden="true"
+                  />
+                  <span>{live ? "Live API" : "Local fallback"}</span>
+                </span>
+              </div>
+
+              {apiDown && (
+                <div className="border-b border-line bg-elevated/60 px-5 py-2.5 text-xs leading-relaxed text-ink-2">
+                  Live API unreachable — answering from the local knowledge base.
+                </div>
+              )}
+
+              <div ref={boxRef} className="flex h-72 flex-col gap-3 overflow-y-auto p-5">
+                {messages.map((m, i) => (
+                  <div
+                    key={`${m.role}-${i}`}
+                    className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                   >
-                    {m.role === "bot" && (
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
-                        <Bot size={14} />
-                      </span>
-                    )}
                     <div
-                      className={`max-w-[80%] rounded-xl px-4 py-2.5 text-sm leading-relaxed ${
+                      className={`max-w-[85%] rounded-[10px] px-4 py-2.5 text-sm leading-relaxed ${
                         m.role === "user"
-                          ? "bg-accent-2 text-white"
-                          : "border border-white/10 bg-elevated text-ink-2"
+                          ? "bg-ink text-bg"
+                          : "border border-line bg-elevated text-ink-2"
                       }`}
                     >
                       {m.text}
                     </div>
-                    {m.role === "user" && (
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-ink-2">
-                        <User size={14} />
-                      </span>
-                    )}
-                  </motion.div>
+                  </div>
                 ))}
                 {typing && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="flex items-center gap-2.5"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent/15 text-accent">
-                      <Bot size={14} />
-                    </span>
-                    <div className="flex gap-1 rounded-xl border border-white/10 bg-elevated px-4 py-2.5">
-                      <motion.span
-                        animate={{ opacity: [0.3, 1, 0.3] }}
-                        transition={{ duration: 1, repeat: Infinity }}
-                        className="h-1.5 w-1.5 rounded-full bg-ink-2"
-                      />
-                      <motion.span
-                        animate={{ opacity: [0.3, 1, 0.3] }}
-                        transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
-                        className="h-1.5 w-1.5 rounded-full bg-ink-2"
-                      />
-                      <motion.span
-                        animate={{ opacity: [0.3, 1, 0.3] }}
-                        transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
-                        className="h-1.5 w-1.5 rounded-full bg-ink-2"
-                      />
+                  <div className="flex justify-start">
+                    <div className="rounded-[10px] border border-line bg-elevated px-4 py-2.5 text-xs text-muted">
+                      Thinking…
                     </div>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
-            </div>
-
-            <div className="border-t border-white/10 p-4">
-              <div className="mb-3 flex flex-wrap gap-2">
-                {suggestions.map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => ask(s)}
-                    className="mono rounded-lg border border-white/10 bg-elevated px-2.5 py-1 text-[10px] text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
-                  >
-                    {s}
-                  </button>
-                ))}
               </div>
+
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
                   ask(input)
                 }}
-                className="flex items-center gap-2"
+                className="flex items-center gap-3 border-t border-line bg-bg-deep p-3 pl-5"
               >
-                <MessageSquare size={16} className="shrink-0 text-muted" />
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Mahesh's resume…"
+                  placeholder="Ask a question"
                   aria-label="Ask the portfolio assistant"
                   className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-2 text-white transition-transform hover:scale-105"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-ink text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
                 >
-                  <Send size={14} />
+                  <Send size={15} strokeWidth={1.5} />
                 </button>
               </form>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )
