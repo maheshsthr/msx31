@@ -26,7 +26,7 @@ export default function FeaturedProject() {
                   href={data.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98]"
                 >
                   <span>Live demo</span>
                   <ArrowUpRight size={15} strokeWidth={1.5} />

@@ -160,7 +160,7 @@ export default function PortfolioAssistant() {
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-ink text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-ink text-bg transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98]"
                 >
                   <Send size={15} strokeWidth={1.5} />
                 </button>

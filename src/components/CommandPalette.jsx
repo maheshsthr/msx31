@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowRight, Search } from "lucide-react"
+import { ArrowRight, Moon, Search, Sun } from "lucide-react"
 
 const commands = [
   { id: "01", label: "About", target: "#about" },
@@ -15,24 +15,40 @@ const commands = [
   { id: "10", label: "Contact", target: "#contact" },
 ]
 
-export default function CommandPalette({ open, onClose }) {
+export default function CommandPalette({ open, onClose, theme, onToggleTheme }) {
   const [query, setQuery] = useState("")
   const [selected, setSelected] = useState(0)
 
+  const items = useMemo(
+    () => [
+      ...commands,
+      {
+        id: "T",
+        label: theme === "light" ? "Switch to dark mode" : "Switch to light mode",
+        action: "toggle-theme",
+      },
+    ],
+    [theme]
+  )
+
   const results = useMemo(() => {
-    if (!query.trim()) return commands
+    if (!query.trim()) return items
     const q = query.toLowerCase()
-    return commands.filter((c) => `${c.id} ${c.label}`.toLowerCase().includes(q))
-  }, [query])
+    return items.filter((c) => `${c.id} ${c.label}`.toLowerCase().includes(q))
+  }, [query, items])
 
   const activeIndex = results.length ? Math.min(selected, results.length - 1) : 0
 
-  const go = useCallback(
-    (target) => {
-      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" })
+  const run = useCallback(
+    (item) => {
+      if (item.action === "toggle-theme") {
+        onToggleTheme?.()
+      } else {
+        document.querySelector(item.target)?.scrollIntoView({ behavior: "smooth" })
+      }
       onClose()
     },
-    [onClose]
+    [onClose, onToggleTheme]
   )
 
   useEffect(() => {
@@ -48,12 +64,12 @@ export default function CommandPalette({ open, onClose }) {
         setSelected((i) => (results.length ? (Math.min(i, results.length - 1) - 1 + results.length) % results.length : 0))
       } else if (e.key === "Enter" && results[activeIndex]) {
         e.preventDefault()
-        go(results[activeIndex].target)
+        run(results[activeIndex])
       }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [open, onClose, results, activeIndex, go])
+  }, [open, onClose, results, activeIndex, run])
 
   useEffect(() => {
     if (open) {
@@ -74,7 +90,7 @@ export default function CommandPalette({ open, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 sm:pt-32"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--backdrop-bg)] px-4 pt-24 sm:pt-32"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -105,13 +121,23 @@ export default function CommandPalette({ open, onClose }) {
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => go(c.target)}
+                  onClick={() => run(c)}
                   onMouseEnter={() => setSelected(i)}
                   className={`flex w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left transition-colors duration-100 ${
                     activeIndex === i ? "bg-elevated text-ink" : "text-ink-2"
                   }`}
                 >
-                  <span className="mono tabular w-6 text-xs text-muted">{c.id}</span>
+                  <span className="mono tabular flex w-6 items-center text-xs text-muted">
+                    {c.action === "toggle-theme" ? (
+                      theme === "light" ? (
+                        <Moon size={13} strokeWidth={1.5} />
+                      ) : (
+                        <Sun size={13} strokeWidth={1.5} />
+                      )
+                    ) : (
+                      c.id
+                    )}
+                  </span>
                   <span className="text-sm">{c.label}</span>
                   {activeIndex === i && (
                     <ArrowRight size={14} strokeWidth={1.5} className="ml-auto text-muted" />

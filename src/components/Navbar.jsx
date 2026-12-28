@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { Menu, Moon, Sun, X } from "lucide-react"
 import { Container } from "./Common.jsx"
 import { useActiveSection } from "../hooks/useActiveSection.js"
 
@@ -21,23 +21,35 @@ function BrandMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="24" height="24" rx="5" fill="#18191d" stroke="#eceef2" strokeOpacity="0.14" />
+      <rect
+        width="24"
+        height="24"
+        rx="5"
+        style={{ fill: "var(--color-card)", stroke: "var(--color-line-strong)" }}
+      />
       <path
         d="M6.5 16.5V7.5L12 12.75L17.5 7.5V16.5"
-        stroke="#eceef2"
+        style={{ stroke: "var(--color-ink)" }}
         strokeWidth="1.75"
         strokeLinecap="square"
         strokeLinejoin="miter"
       />
-      <rect x="16.5" y="16" width="2.5" height="2.5" fill="#5b9cf6" />
+      <rect
+        x="16.5"
+        y="16"
+        width="2.5"
+        height="2.5"
+        style={{ fill: "var(--color-accent)" }}
+      />
     </svg>
   )
 }
 
-export default function Navbar({ onOpenPalette }) {
+export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useActiveSection(["home", ...links.map((l) => l.id)])
+  const nextThemeLabel = theme === "light" ? "Switch to dark mode" : "Switch to light mode"
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -99,17 +111,45 @@ export default function Navbar({ onOpenPalette }) {
               ⌘K
             </kbd>
           </button>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="ml-1.5 flex h-8 w-8 items-center justify-center rounded-[8px] border border-line bg-card text-ink-2 transition-colors duration-150 hover:border-line-strong hover:text-ink"
+            aria-label={nextThemeLabel}
+            title={nextThemeLabel}
+          >
+            {theme === "light" ? (
+              <Moon size={15} strokeWidth={1.5} />
+            ) : (
+              <Sun size={15} strokeWidth={1.5} />
+            )}
+          </button>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line text-ink-2 transition-colors duration-150 hover:border-line-strong hover:text-ink md:hidden"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-card text-ink-2 transition-colors duration-150 hover:border-line-strong hover:text-ink"
+            aria-label={nextThemeLabel}
+            title={nextThemeLabel}
+          >
+            {theme === "light" ? (
+              <Moon size={16} strokeWidth={1.5} />
+            ) : (
+              <Sun size={16} strokeWidth={1.5} />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line text-ink-2 transition-colors duration-150 hover:border-line-strong hover:text-ink"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+          </button>
+        </div>
       </Container>
 
       {open && (

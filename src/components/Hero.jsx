@@ -193,7 +193,7 @@ export default function Hero({ onExplore }) {
               <button
                 type="button"
                 onClick={onExplore}
-                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98]"
               >
                 <span>Explore projects</span>
                 <ArrowRight size={16} strokeWidth={1.5} />

@@ -26,7 +26,7 @@ export default function Contact() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${developer.email}`}
-                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98]"
               >
                 <Mail size={16} strokeWidth={1.5} />
                 <span>Send email</span>

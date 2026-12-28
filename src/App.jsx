@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import Navbar from "./components/Navbar.jsx"
 import Hero from "./components/Hero.jsx"
 import About from "./components/About.jsx"
@@ -14,14 +14,35 @@ import Contact from "./components/Contact.jsx"
 import Footer from "./components/Footer.jsx"
 import CommandPalette from "./components/CommandPalette.jsx"
 
+function getInitialTheme() {
+  if (typeof document !== "undefined") {
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark"
+  }
+  return "dark"
+}
+
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [theme, setTheme] = useState(getInitialTheme)
   const openPalette = useCallback(() => setPaletteOpen(true), [])
   const closePalette = useCallback(() => setPaletteOpen(false), [])
+  const toggleTheme = useCallback(
+    () => setTheme((prev) => (prev === "light" ? "dark" : "light")),
+    []
+  )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem("theme", theme)
+    } catch {
+      // Ignore storage errors (e.g. private browsing)
+    }
+  }, [theme])
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-bg text-ink">
-      <Navbar onOpenPalette={openPalette} />
+    <div className="min-h-screen overflow-x-hidden bg-bg text-ink transition-colors duration-200">
+      <Navbar onOpenPalette={openPalette} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero
           onExplore={() =>
@@ -42,7 +63,12 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <CommandPalette open={paletteOpen} onClose={closePalette} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={closePalette}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
     </div>
   )
 }

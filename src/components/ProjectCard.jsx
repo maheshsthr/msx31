@@ -58,7 +58,7 @@ export default function ProjectCard({ project, index, defaultOpen = false }) {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98]"
                   >
                     <span>Live demo</span>
                     <ArrowUpRight size={14} strokeWidth={1.5} />
